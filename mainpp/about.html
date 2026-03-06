@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindHome - Buy Properties</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <!-- Add Font Awesome CDN link for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===== GLOBAL ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Public Sans;
+        }
+
+        .public-sans-<uniquifier> {
+            font-family: "Public Sans", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: <weight>;
+            font-style: normal;
+        }
+
+        body {
+            line-height: 1.6;
+            background: #DBE0E5;
+            color: white;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: #DBE0E5;
+            border-bottom: 5px solid #ddd;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+        }
+
+        .menu a {
+            margin-right: 15px;
+            text-decoration: none;
+            color: black;
+            font-size: 20px;
+        }
+
+        /* Active Link */
+        .menu a.active {
+            color: #2563eb;
+            /* Blue color */
+            font-weight: bold;
+            border-bottom: 2px solid #2563eb;
+            /* Underline effect */
+            padding-bottom: 3px;
+        }
+
+        .nav-btn {
+            padding: 15px 15px;
+            background: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .logo {
+            color: #111;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        /* Hide checkbox */
+        #menu-toggle {
+            display: none;
+        }
+
+        /* Hamburger icon */
+        .hamburger {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: black;
+        }
+
+        /* Menu style */
+        .menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width:768px) {
+
+            .menu {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: #DBE0E5;
+                margin-top: 10px;
+                padding: 10px;
+            }
+
+            #menu-toggle:checked+.hamburger+.menu {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+        }
+
+        .section {
+            padding: 40px 20px;
+        }
+
+        /* .about-container */
+        .about-container {
+            width: 80%;
+            margin: auto;
+            padding: 40px;
+            background: #E5E8EB;
+            margin-top: 60px;
+
+
+        }
+
+        .about-container h2 {
+            color: #333;
+            margin-bottom: 20px;
+            margin-top: 20px;
+        }
+
+        .about-container h3 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .about-container p {
+            line-height: 2.5;
+            color: #555;
+        }
+
+
+
+        /* Footer Section */
+        .footer {
+            background-color: #C5D2ED;
+            padding: 20px;
+            width: 100%;
+            text-align: center;
+            color: rgb(19, 17, 17);
+            margin-top: 80px;
+        }
+
+        .footer-links {
+            margin-top: 10px;
+        }
+
+        .footer-links a {
+            color: rgb(24, 22, 22);
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 1rem;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Add to your CSS file */
+        .footer .social-icons {
+            margin-top: 10px;
+        }
+
+        .footer .social-icons a {
+            color: rgb(22, 22, 22);
+            font-size: 20px;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+
+        .footer .social-icons a:hover {
+            color: #007bff;
+            /* Hover effect color */
+        }
+    </style>
+</head>
+
+<body>
+    <div class="navbar">
+
+        <div class="logo"> ■ FindHome</div>
+
+        <input type="checkbox" id="menu-toggle">
+
+        <label for="menu-toggle" class="hamburger">
+            ☰
+        </label>
+
+        <div class="menu">
+            <a href="index.html">Home</a>
+            <a href="properties.html">Properties</a>
+            <a href="buy.html">Buy</a>
+            <a href="rent.html">Rent</a>
+            <a href="agent.html">Agent</a>
+            <a href="about.html" class="active">About</a>
+            <a href="contact us.html">Contact</a>
+
+            <a href="view properties.html">
+                <button class="nav-btn">View Properties</button>
+            </a>
+        </div>
+
+    </div>
+    <div class="about-container">
+
+        <h2>About FindHome</h2>
+        <p>At FindHome, we're more than just a real estate platform; we're your trusted partner in finding the perfect
+            place to call home. With a rich history spanning over a
+            decade, we've been dedicated to connecting individuals and families with their dream properties. Our journey
+            began with a simple vision: to simplify the real estate
+            process and make it accessible to everyone. Today, we stand as a leading force in the industry, driven by
+            our commitment to excellence, integrity, and innovation.</p>
+
+
+
+        <h3>Our Story</h3>
+        <p>Founded in 2010 by Sarah Johnson, FindHome emerged from a desire to revolutionize the real estate landscape.
+            Sarah, a seasoned real estate professional,
+            recognized the need for a platform that prioritized transparency, efficiency, and customer satisfaction.
+            With a
+            small team of passionate individuals, FindHome
+            embarked on a mission to redefine the</p>
+
+
+        <h3>Our Mission & Values</h3>
+        <p>At FindHome, our mission is to empower individuals to make informed real estate decisions with confidence. We
+            believe in providing unparalleled service, fostering
+            trust, and building lasting relationships with our clients. Our values serve as the guiding principles that
+            shape our actions and interactions:
+
+
+            - Integrity: We uphold the highest ethical standards in all our dealings, ensuring honesty and transparency.
+
+            - Excellence: We strive for excellence in every aspect of our work, from property listings to customer
+            support.
+
+            - Innovation: We embrace innovation and leverage technology to enhance the real estate experience.
+
+            - Collaboration: We foster a collaborative environment, working together to achieve common goals and deliver
+            exceptional results.
+
+            - Customer-Centricity: We prioritize the needs and aspirations of our clients, putting their interests
+            first.
+        </p>
+
+
+
+
+        <h3>Achievements</h3>
+        <p>Throughout our journey, FindHome has achieved numerous milestones and accolades, solidifying our position as
+            a trusted leader in the real estate industry. Some of
+            our notable achievements include:
+
+
+            - Facilitated successful transactions for thousands of satisfied clients.
+
+            - Received industry recognition for innovation and customer service excellence.
+
+            - Expanded our network of partner agents and brokers nationwide.
+
+            - Implemented cutting-edge technology to streamline the real estate process.
+
+            - Contributed to community development through various initiatives and partnerships.</p>
+    </div>
+
+    <footer class="footer">
+
+        <div class="footer-links">
+            <a href="#">About Us</a>
+            <a href="#">Careers</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+
+        </div>
+        <div class="social-icons">
+            <!-- Instagram Icon -->
+            <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+            <!-- Facebook Icon -->
+            <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <!-- Twitter Icon -->
+            <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+            <p>© 2023 FindHome. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

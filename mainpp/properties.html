@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>page 12</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <!-- Add Font Awesome CDN link for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* ===== GLOBAL ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Public Sans;
+        }
+
+        .public-sans-<uniquifier> {
+            font-family: "Public Sans", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: <weight>;
+            font-style: normal;
+        }
+
+        body {
+            line-height: 1.6;
+            background: #DBE0E5;
+            color: white;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: #DBE0E5;
+            border-bottom: 5px solid #ddd;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+        }
+
+        .menu a {
+            margin-right: 15px;
+            text-decoration: none;
+            color: black;
+            font-size: 20px;
+        }
+
+        /* Active Link */
+        .menu a.active {
+            color: #2563eb;
+            /* Blue color */
+            font-weight: bold;
+            border-bottom: 2px solid #2563eb;
+            /* Underline effect */
+            padding-bottom: 3px;
+        }
+
+        .nav-btn {
+            padding: 15px 15px;
+            background: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .logo {
+            color: #111;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        /* Hide checkbox */
+        #menu-toggle {
+            display: none;
+        }
+
+        /* Hamburger icon */
+        .hamburger {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: black;
+        }
+
+        /* Menu style */
+        .menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width:768px) {
+
+            .menu {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: #DBE0E5;
+                margin-top: 10px;
+                padding: 10px;
+            }
+
+            #menu-toggle:checked+.hamburger+.menu {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+        }
+
+        .section {
+            padding: 40px 20px;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            margin-bottom: 25px;
+            font-size: 2rem;
+            color: #111;
+        }
+
+        /* Filters */
+        .filter-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            background: white;
+            border: 1px solid #ccc;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Property Grid */
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+
+        .card-content h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: #111;
+        }
+
+        .card-content p {
+            color: black;
+            font-size: 0.85rem;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 50px;
+            color: black;
+        }
+
+        .page-num {
+            cursor: pointer;
+            padding: 5px 10px;
+        }
+
+        .page-num.active {
+            background: blue;
+            color: rgb(21, 6, 161);
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Footer Section */
+        .footer {
+            background-color: #C5D2ED;
+            padding: 20px;
+            width: 100%;
+            text-align: center;
+            color: rgb(8, 8, 8);
+        }
+
+        .footer-links {
+            margin-top: 10px;
+        }
+
+        .footer-links a {
+            color: #131212;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 1rem;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Add to your CSS file */
+        .footer .social-icons {
+            margin-top: 10px;
+        }
+
+        .footer .social-icons a {
+            color: rgb(15, 14, 14);
+            font-size: 20px;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+
+        .footer .social-icons a:hover {
+            color: #007bff;
+            /* Hover effect color */
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            .message h1 {
+                font-size: 1.5rem;
+            }
+
+            .message p {
+                font-size: 1rem;
+            }
+
+            .contact-btn {
+                font-size: 0.9rem;
+                padding: 8px 16px;
+            }
+
+            .why-cards {
+                flex-direction: column;
+            }
+
+            .why-card {
+                width: 100%;
+            }
+
+            .why-heading {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="navbar">
+
+        <div class="logo"> ■ FindHome</div>
+
+        <input type="checkbox" id="menu-toggle">
+
+        <label for="menu-toggle" class="hamburger">
+            ☰
+        </label>
+
+        <div class="menu">
+            <a href="index.html">Home</a>
+            <a href="properties.html" class="active">Properties</a>
+            <a href="buy.html">Buy</a>
+            <a href="rent.html">Rent</a>
+            <a href="agent.html">Agent</a>
+            <a href="about.html">About</a>
+
+            <a href="contact us.html">Contact</a>
+
+            <a href="view properties.html">
+                <button class="nav-btn">View Properties</button>
+            </a>
+        </div>
+
+    </div>
+
+
+
+    <main class="container">
+        <h1 class="page-title">Properties for Sale</h1>
+
+        <div class="filter-bar">
+            <button class="filter-btn">Location <span>▾</span></button>
+            <button class="filter-btn">Price range <span>▾</span></button>
+            <button class="filter-btn">Property type <span>▾</span></button>
+            <button class="filter-btn">Bedrooms <span>▾</span></button>
+            <button class="filter-btn">Sort: Newest <span>▾</span></button>
+        </div>
+
+        <div class="property-grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=600&q=80"
+                    alt="House">
+                <div class="card-content">
+                    <h3>$675,000</h3>
+                    <p>2 beds • 2 baths • 1,200 sq ft</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80"
+                    alt="House">
+                <div class="card-content">
+                    <h3>$850,000</h3>
+                    <p>3 beds • 2 baths • 1,800 sq ft</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80"
+                    alt="House">
+                <div class="card-content">
+                    <h3>$1,200,000</h3>
+                    <p>4 beds • 3 baths • 2,500 sq ft</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80"
+                    alt="House">
+                <div class="card-content">
+                    <h3>$950,000</h3>
+                    <p>3 beds • 2 baths • 2,000 sq ft</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80"
+                    alt="House">
+                <div class="card-content">
+                    <h3>$950,000</h3>
+                    <p>3 beds • 2 baths • 2,000 sq ft</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80"
+                    alt="House">
+                <div class="card-content">
+                    <h3>$950,000</h3>
+                    <p>3 beds • 2 baths • 2,000 sq ft</p>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="pagination">
+            <span>&lt;</span>
+            <span class="page-num active">1</span>
+            <span class="page-num">2</span>
+            <span class="page-num">3</span>
+            <span class="page-num">4</span>
+            <span class="page-num">5</span>
+            <span>&gt;</span>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-links">
+            <a href="#">About Us</a>
+            <a href="#">Careers</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+
+        </div>
+        <div class="social-icons">
+            <!-- Instagram Icon -->
+            <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+            <!-- Facebook Icon -->
+            <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <!-- Twitter Icon -->
+            <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+            <p>© 2023 FindHome. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

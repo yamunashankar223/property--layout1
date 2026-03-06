@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Search</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <!-- Add Font Awesome CDN link for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Import Public Sans font -->
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        <!-- Add Font Awesome CDN link for icons 
+        -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* ===== GLOBAL ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Public Sans;
+        }
+
+        .public-sans-<uniquifier> {
+            font-family: "Public Sans", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: <weight>;
+            font-style: normal;
+        }
+
+        body {
+            line-height: 1.6;
+            background: #DBE0E5;
+            color: white;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: #DBE0E5;
+            border-bottom: 5px solid #ddd;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+        }
+
+        .menu a {
+            margin-right: 15px;
+            text-decoration: none;
+            color: black;
+            font-size: 20px;
+        }
+
+        /* Active Link */
+        .menu a.active {
+            color: #2563eb;
+            /* Blue color */
+            font-weight: bold;
+            border-bottom: 2px solid #2563eb;
+            /* Underline effect */
+            padding-bottom: 3px;
+        }
+
+        .nav-btn {
+            padding: 15px 15px;
+            background: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .logo {
+            color: #111;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        /* Hide checkbox */
+        #menu-toggle {
+            display: none;
+        }
+
+        /* Hamburger icon */
+        .hamburger {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: black;
+        }
+
+        /* Menu style */
+        .menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width:768px) {
+
+            .menu {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: #DBE0E5;
+                margin-top: 10px;
+                padding: 10px;
+            }
+
+            #menu-toggle:checked+.hamburger+.menu {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+        }
+
+        .section {
+            padding: 40px 20px;
+        }
+
+        .search-container {}
+
+        .search-box {
+            margin-bottom: 20px;
+            color: #111;
+            margin-bottom: 30px;
+            margin-top: 50px;
+            margin-left: 70px;
+        }
+
+        .search-box label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .search-box1 {
+            margin-top: 5px;
+            color: #111;
+
+
+            margin-left: 60px;
+            padding: 15px;
+        }
+
+        .search-box h1 {
+            font-size: medium;
+            color: #111;
+            margin-bottom: 10px;
+            margin-top: 20px;
+            margin-left: 90px;
+        }
+
+        .search-box1 input {
+            width: 80%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-top: 10px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .h1 {
+            font-size: medium;
+            color: #111;
+            margin-bottom: 10px;
+            margin-top: 20px;
+            margin-left: 90px;
+        }
+
+        .search-box input {
+            width: 30%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .location-filter {
+            margin-bottom: 20px;
+        }
+
+        .location-filter select {
+            padding: 10px;
+            margin-right: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .agent-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .agent-card {
+            background: #DBE0E5;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            margin-bottom: 10px;
+
+        }
+
+        .round-image {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #4CAF50;
+            /* Optional: adds a border */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            /* Optional: adds shadow */
+        }
+
+        /*.agent-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        } */
+
+        .agent-card h3 {
+            margin: 5px 0;
+            font-size: 18px;
+            font-weight: 600;
+            color: #111;
+        }
+
+        .agent-card p {
+            color: #555;
+            font-size: 14px;
+        }
+
+        /* Footer Section */
+        .footer {
+            background-color: #C5D2ED;
+            padding: 20px;
+            width: 100%;
+            text-align: center;
+            color: rgb(22, 22, 22);
+            margin-top: 80px;
+        }
+
+        .footer-links {
+            margin-top: 10px;
+        }
+
+        .footer-links a {
+            color: #181414;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 20px;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Add to your CSS file */
+        .footer .social-icons {
+            margin-top: 10px;
+        }
+
+        .footer .social-icons a {
+            color: #181616;
+            font-size: 20px;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+
+        .footer .social-icons a:hover {
+            color: #007bff;
+            /* Hover effect color */
+        }
+
+        /* Responsive message */
+        @media (max-width: 600px) {
+            body::after {
+                content: "📱 You are viewing on a small screen. Layout is adjusted for mobile.";
+                display: block;
+                margin-top: 20px;
+                font-size: 14px;
+                color: #333;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="navbar">
+
+        <div class="logo"> ■ FindHome</div>
+
+        <input type="checkbox" id="menu-toggle">
+
+        <label for="menu-toggle" class="hamburger">
+            ☰
+        </label>
+
+        <div class="menu">
+            <a href="index.html">Home</a>
+            <a href="properties.html">Properties</a>
+            <a href="buy.html">Buy</a>
+            <a href="rent.html">Rent</a>
+            <a href="agent.html" class="active">Agent</a>
+            <a href="about.html">About</a>
+            <a href="contact us.html">Contact</a>
+
+
+            <a href="view properties.html">
+                <button class="nav-btn">View Properties</button>
+            </a>
+        </div>
+
+    </div>
+    <!-- Search Section -->
+
+    <div class="search-box1">
+        <h1>Find an agent</h1>
+        <input type="text" id="search" placeholder="City, neighborhood, address, agent name">
+    </div>
+
+    <div class="search-box">
+        <label for="search-name">Find an agent by name</label>
+        <input type="text" id="search-name" placeholder="Agent name">
+    </div>
+    <div class="search-box">
+        <label for="search-name">Browse agents by location</label>
+        <input type="text" id="search-name" placeholder="Select State">
+
+    </div>
+    <div class="search-box">
+        <input type="text" id="search-name" placeholder="Select Country">
+    </div>
+
+    <!-- Featured Agents -->
+    <div class="agent-list">
+        <div class="agent-card">
+            <div class="circle-container">
+                <img src="Images/Depth 8, Frame 1.jpg" alt="Round Image" class="round-image">
+            </div>
+
+            <h3>Ethan Carter</h3>
+            <p>10 years experience</p>
+        </div>
+        <div class="agent-card">
+            <div class="circle-container">
+                <img src="Images/Depth 8, Frame 3.jpg" alt="Round Image" class="round-image">
+            </div>
+            <h3>Sophia Bennett</h3>
+            <p>8 years experience</p>
+        </div>
+        <div class="agent-card">
+            <div class="circle-container">
+                <img src="Images/Depth 8, Frame 4.jpg" alt="Round Image" class="round-image">
+            </div>
+            <h3>Liam Harper</h3>
+            <p>12 years experience</p>
+        </div>
+        <div class="agent-card">
+            <div class="circle-container">
+                <img src="Images/Depth 8, Frame 5.jpg" alt="Round Image" class="round-image">
+            </div>
+            <h3>Sophia Bennett</h3>
+            <p>8 years experience</p>
+        </div>
+        <div class="agent-card">
+            <div class="circle-container">
+                <img src="Images/Depth 8, Frame 1.jpg" alt="Round Image" class="round-image">
+            </div>
+            <h3>Noah Foster</h3>
+            <p>9 years experience</p>
+        </div>
+        <div class="agent-card">
+            <div class="circle-container">
+                <img src="Images/Depth 8, Frame 5.jpg" alt="Round Image" class="round-image">
+            </div>
+            <h3>Ava Morgan</h3>
+            <p>7 years experience</p>
+        </div>
+    </div>
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-links">
+            <a href="#">About Us</a>
+            <a href="#">Careers</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+
+        </div>
+        <div class="social-icons">
+            <!-- Instagram Icon -->
+            <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+            <!-- Facebook Icon -->
+            <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <!-- Twitter Icon -->
+            <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+            <p>© 2023 FindHome. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

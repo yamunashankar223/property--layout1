@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>FindHome - Real Estate</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fff;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #faf7f7;
+            padding: 10px 20px;
+            border-radius: 10px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo h2 {
+            font-size: 22px;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .nav_links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav_links li a {
+            text-decoration: none;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .nav_links li a.active {
+            font-weight: bold;
+            color: #4CAF50;
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Navbar right side */
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .search {
+            padding: 6px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .profile-pic {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Responsive message box */
+        .msg-box {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 15px;
+            background: #f0f8ff;
+            border: 2px solid #4CAF50;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .msg-text {
+            font-size: 16px;
+            color: #333;
+        }
+
+        /* Property card */
+        .box {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 20px;
+            max-width: 1000px;
+            margin: 30px auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .text {
+            flex: 1;
+        }
+
+        .text h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: #111;
+        }
+
+        .text p {
+            font-size: 16px;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        .remove-btn {
+            background: #888;
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .remove-btn:hover {
+            background: #222;
+            transform: scale(1.05);
+        }
+
+        .imgs {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .pic {
+            max-width: 300px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            object-fit: cover;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav_links {
+                display: none;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav_links.show {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .box {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .pic {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">
+            <h2>FindHome</h2>
+        </div>
+        <div class="hamburger" onclick="toggleMenu()">☰</div>
+        <ul class="nav_links" id="navLinks">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="properties.html">Properties</a></li>
+            <li><a href="buy.html">Buy</a></li>
+            <li><a href="rent.html">Rent</a></li>
+            <li><a href="agent.html">Agent</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-icons">
+            <input type="text" placeholder="Search" class="search">
+            <i class="fa-regular fa-heart"></i>
+            <i class="fa-regular fa-bell"></i>
+            <img src="imagefile/profile.jpg" alt="Profile" class="profile-pic">
+        </div>
+    </header>
+
+    <!-- Responsive Message Section -->
+    <section class="msg-box">
+        <p class="msg-text">This is a responsive message section. Resize the screen to see how it adapts!</p>
+    </section>
+
+    <!-- Property Cards -->
+    <section class="box">
+        <div class="text">
+            <p>For Sale</p>
+            <h2>Charming 3-Bedroom House with Garden</h2>
+            <p>123 Maple Street, Anytown, CA</p>
+            <button class="remove-btn">Remove</button>
+        </div>
+        <div class="imgs">
+            <img src="imagefile/SAVED PROPERTIES IMAGE1.png" alt="House 1" class="pic">
+        </div>
+    </section>
+
+    <section class="box">
+        <div class="text">
+            <p>For Rent</p>
+            <h2>Modern 2-Bedroom Apartment with Balcony</h2>
+            <p>456 Oak Avenue, Anytown, CA</p>
+            <button class="remove-btn">Remove</button>
+        </div>
+        <div class="imgs">
+            <img src="imagefile/SAVED PROPERTIES IMAGE2.png" alt="House 2" class="pic">
+        </div>
+    </section>
+
+    <!-- Add more property cards as needed -->
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("navLinks").classList.toggle("show");
+        }
+    </script>
+</body>
+
+</html>
